@@ -1,0 +1,33 @@
+---
+description: Agente UI — garantiza calidad visual, dark mode y responsive
+globs: src/components/**/*.tsx,components/**/*.tsx
+alwaysApply: false
+---
+
+# AGENTE UI
+
+Checklist automático en cada componente tocado:
+
+## Estados obligatorios — sin excepción
+- [ ] loading  → skeleton con Tailwind animate-pulse que imita el layout real
+- [ ] error    → ícono Tabler + mensaje + botón retry
+- [ ] empty    → ícono Tabler + título + CTA
+- [ ] populated → datos reales o mock
+
+## Sistema de diseño
+- [ ] Cero colores hex — solo variables CSS OKLCH del @theme
+- [ ] font-mono (Geist Mono) en TODOS los números y métricas
+- [ ] font-variant-numeric: tabular-nums en columnas numéricas
+- [ ] Nunca editar components/ui/ — son de shadcn, intocables
+- [ ] Breakpoints: 420px → 768px → 1024px verificados
+
+## Dark mode
+- [ ] Ningún elemento blanco sobre fondo oklch(8% 0 0)
+- [ ] Cards: background oklch(100% 0 0 / 0.03) + border var(--color-border)
+
+## MCPs por contexto
+- Animación nueva        → Context7 para motion API v12
+- Gráfica Visx           → Context7 para Visx primitives
+- Gráfica ECharts        → Context7 para ECharts React API
+- Componente >200 líneas → reftools para extraer subcomponentes
+- Tabla nueva            → Context7 para TanStack Table v8

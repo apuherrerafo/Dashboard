@@ -1,0 +1,57 @@
+# ANALYTICS DASHBOARD — .cursorrules
+# Actualizar después de cada fase completada
+# ────────────────────────────────────────
+
+## STACK Y VERSIONES
+- Framework: Next.js 15+ con App Router (verificar con EXA si 16.0.7 está estable)
+- React 19 — usar useActionState, no useFormState (deprecado)
+- Tailwind v4 — CSS-first, sin tailwind.config.js, usar @theme en globals.css
+- shadcn/ui v2 con Base UI v1 — sin Radix, sin tweakcn
+- motion (no framer-motion) para todas las animaciones
+- Tabler Icons para iconografía analítica, Lucide solo para componentes shadcn base
+
+## ARQUITECTURA
+- Toda lógica de negocio en /lib/ o /hooks/ — nunca en componentes React
+- Fetch de datos: Server Components o SWR — nunca useEffect para fetching
+- /types/analytics.ts es la única fuente de verdad de tipos — nunca duplicar
+- Máximo 200 líneas por componente — usar reftools para extraer si se supera
+- Rutas de API en /app/api/ — nunca lógica de Sheets o Supabase en componentes
+
+## TYPESCRIPT
+- strict: true — cero errores, cero warnings
+- Prohibido any — usar unknown + type guard si es necesario
+- Todo prop de componente debe tener interface definida
+- Discriminated unions para estados: type State = Loading | Error | Empty | Data
+
+## DISEÑO Y UI
+- NUNCA editar archivos en components/ui/ manualmente
+- NUNCA hardcodear colores hex — solo CSS variables OKLCH del @theme
+- Todo componente necesita los 4 estados: loading / error / empty / populated
+- Dark mode exclusivo — no implementar light mode bajo ninguna circunstancia
+- Breakpoints: diseñar mobile-first desde 420px, desktop base 1024px
+- Números en tablas y KPIs: font-variant-numeric: tabular-nums siempre
+- Tipografía: Switzer para UI/headings, Geist Mono para métricas/números
+
+## USO DE MCPs (obligatorio)
+- Context7: SIEMPRE antes de implementar con Next.js, Base UI, motion, Visx, ECharts,
+  TanStack Table, Google Sheets API. Agregar "use context7" al prompt interno.
+- EXA: Para verificar versiones estables, benchmarks de métricas, patrones actuales.
+- reftools: Al finalizar cada componente y cuando un archivo supere 200 líneas.
+- next-devtools: Para capturar y resolver errores de build/runtime.
+- Supabase MCP: Antes de escribir cualquier query o tipo relacionado a la DB.
+
+## VERIFICACIÓN (no cerrar ninguna tarea sin esto)
+- npx tsc --noEmit → 0 errores
+- npm run build → 0 errores
+- npm run lint → 0 warnings
+- Verificar responsive en 420px, 768px y 1024px
+- Verificar dark mode sin elementos blancos que rompan la estética
+
+## FASE ACTUAL
+- FASE 1: Herramienta interna — máximo 3 usuarios
+- Auth: allowlist simple de emails, sin Clerk
+- Sin Stripe, sin multi-tenant complejo
+- Datos: Google Sheets API v4 + mock data para desarrollo
+
+## ERRORES CONOCIDOS
+[Actualizar aquí cuando aparezcan errores recurrentes]

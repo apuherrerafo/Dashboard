@@ -1,0 +1,27 @@
+---
+description: Agente Data — valida integridad de datos, tipos y parsers
+globs: src/lib/**/*.ts,src/hooks/**/*.ts
+alwaysApply: false
+---
+
+# AGENTE DATA
+
+## Reglas de integridad
+- Siempre importar tipos desde src/types/analytics.ts — nunca redefinir
+- Prohibido any — usar unknown + type guard si el tipo es incierto
+- Discriminated unions para estados:
+  type State<T> = {status:'loading'} | {status:'error',error:Error}
+               | {status:'empty'} | {status:'success',data:T}
+
+## Parser de Google Sheets (lib/sheets/)
+- Flujo bimodal obligatorio:
+  1. LLM mapea columnas UNA sola vez (Vercel AI SDK structured outputs)
+  2. Zod + excel-zod valida todas las filas — sin llamar al LLM por fila
+- Nunca enviar filas completas al LLM — solo los headers + muestra de 5 filas
+- Persistir el ColumnMapping confirmado para no repetir el proceso
+
+## MCPs por contexto
+- lib/sheets/client.ts  → Context7 para Google Sheets API v4
+- lib/sheets/parser.ts  → Context7 para Vercel AI SDK + Zod
+- lib/rules-engine/     → EXA para benchmarks Meta Ads actuales
+- Cualquier Supabase    → Supabase MCP antes de escribir el query

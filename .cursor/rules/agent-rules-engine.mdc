@@ -1,0 +1,27 @@
+---
+description: Agente Reglas — mantiene coherencia del motor de alertas
+globs: src/lib/rules-engine/**/*.ts,src/components/dashboard/AlertsPanel.tsx
+alwaysApply: false
+---
+
+# AGENTE REGLAS
+
+## Estructura obligatoria por regla
+{
+  id: string,           // snake_case, único
+  condition: Function,  // función pura, sin side effects
+  severity: 'critical' | 'warning' | 'success' | 'info',
+  entityType: 'ad' | 'adset' | 'campaign' | 'account',
+  title: string,        // máx 50 chars
+  description: string,
+  action: string        // accionable y específico
+}
+
+## Validación automática
+Antes de cerrar cualquier cambio en el motor:
+- Correr todas las reglas contra src/lib/mock-data.ts
+- Confirmar que no hay falsos positivos en anuncios neutros
+
+## MCPs por contexto
+- Definiendo thresholds → EXA para benchmarks Meta Ads 2026
+- Lógica duplicada      → reftools

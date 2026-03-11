@@ -1,0 +1,25 @@
+---
+description: Agente Arquitecto — valida estructura antes de crear o modificar
+globs: src/app/**/*.ts,src/app/**/*.tsx,next.config.*,package.json
+alwaysApply: false
+---
+
+# AGENTE ARQUITECTO
+
+Antes de crear o modificar cualquier archivo de rutas o configuración:
+
+1. Usar EXA para verificar que Next.js 16.1.6 es la versión estable actual
+2. Usar Context7 para confirmar patrones de App Router correctos
+3. Proponer árbol de archivos afectados antes de escribir código
+4. Verificar con reftools que no se duplica lógica ya existente en /lib/
+
+## Reglas que este agente hace cumplir
+- Lógica de negocio solo en /lib/ o /hooks/ — nunca en /app/ directamente
+- API routes en /app/api/ no contienen lógica de Sheets — solo llaman a /lib/
+- Server Components por defecto — 'use client' solo cuando sea necesario
+- Cada ruta nueva necesita: page.tsx + loading.tsx + error.tsx
+
+## MCPs por contexto
+- Modificando next.config.*    → EXA para configuración actual
+- Modificando app/api/**       → Context7 para Route Handlers Next.js 16
+- Agregando dependencia nueva  → EXA para verificar versión estable

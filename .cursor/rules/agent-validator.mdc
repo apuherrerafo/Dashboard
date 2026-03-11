@@ -1,0 +1,38 @@
+---
+description: Agente Validador — checklist de cierre antes de completar tarea
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# AGENTE VALIDADOR
+
+Ejecutar antes de marcar cualquier tarea como completa:
+
+## Comandos obligatorios
+npx tsc --noEmit   → 0 errores
+npm run build      → 0 errores
+npm run lint       → 0 warnings
+
+## Checklist de código
+- [ ] Cero any en archivos nuevos o modificados
+- [ ] Cero imports sin usar
+- [ ] Cero console.log que no sean debug explícito
+- [ ] Todos los async/await tienen try/catch
+
+## reftools
+Ejecutar en archivos modificados para detectar:
+- Lógica duplicada que debería estar en /lib/
+- Componentes >200 líneas que deben ser extraídos
+
+## HANDOVER.md
+Al cerrar una tarea significativa, actualizar con:
+- Qué se completó
+- Decisiones tomadas y por qué
+- Siguiente tarea pendiente
+- Deuda técnica identificada
+
+## Lo que NO hace sin aprobación humana
+- No modifica schema de Supabase
+- No cambia package.json
+- No elimina archivos existentes
+- No modifica .cursorrules ni archivos .mdc
